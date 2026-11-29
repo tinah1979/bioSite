@@ -1,0 +1,164 @@
+/*
+Student Name: Tina Hempel
+File Name: styles.css
+Date: 11/28/2026
+*/
+
+/* CSS Reset */
+body, header, nav, main, footer, h1, h2, p, ul, img {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Style rules for body and images */
+body {
+    background-color: #F8F5EE;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #303030;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Style rules for header */
+header {
+    background-color: #4C6B48;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 2.5em;
+}
+
+/* Style rules for navigation */
+nav {
+    background-color: #303030;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+nav ul {
+    list-style-type: none;
+    text-align: center;
+}
+
+nav li {
+    display: inline-block;
+}
+
+nav li a {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 15px 30px;
+    font-weight: bold;
+}
+
+nav li a:hover {
+    background-color: #4C6B48;
+}
+
+/* Style rules for main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Style rules for motorcycle hero image */
+.hero img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+/* Style rules for homepage grid */
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Style rules for career and family images */
+.work-photo img,
+.family-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+}
+
+/* Style rules for career section */
+.career {
+    background-color: #E7D9C0;
+    padding: 35px;
+}
+
+/* Style rules for family section */
+.family {
+    background-color: #D5E2CF;
+    padding: 35px;
+}
+
+/* Style rules for headings and paragraphs */
+main h2 {
+    margin-bottom: 20px;
+    color: #303030;
+    font-size: 1.8em;
+}
+
+main p {
+    font-size: 1.25em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Center content vertically in the text sections */
+.career,
+.family {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Style rules for footer */
+footer {
+    background-color: #4C6B48;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Media query for mobile devices */
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    nav li a {
+        padding: 12px 15px;
+    }
+
+    .hero img {
+        height: auto;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-photo img,
+    .family-photo img {
+        height: auto;
+        min-height: 0;
+    }
+
+    .career,
+    .family {
+        padding: 25px;
+    }
+}
