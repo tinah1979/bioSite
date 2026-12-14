@@ -1,11 +1,11 @@
 /*
 Student Name: Tina Hempel
 File Name: styles.css
-Date: 11/28/2026
+Date: 12/14/2026
 */
 
 /* CSS Reset */
-body, header, nav, main, footer, h1, h2, p, ul, img {
+body, header, nav, main, footer, h1, h2, h3, p, ul, img, figure, figcaption {
     margin: 0;
     padding: 0;
     border: 0;
@@ -14,7 +14,7 @@ body, header, nav, main, footer, h1, h2, p, ul, img {
 /* Style rules for body and images */
 body {
     background-color: #F8F5EE;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     color: #303030;
 }
 
@@ -32,6 +32,7 @@ header {
 }
 
 header h1 {
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 2.5em;
 }
 
@@ -40,6 +41,7 @@ nav {
     background-color: #303030;
     max-width: 750px;
     margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 nav ul {
@@ -63,10 +65,35 @@ nav li a:hover {
     background-color: #4C6B48;
 }
 
+/* Additional CSS pseudo-class #1: focus-visible
+   Improves accessibility for keyboard navigation. */
+nav li a:focus-visible {
+    background-color: #4C6B48;
+    outline: 3px solid #FFFFFF;
+    outline-offset: -4px;
+}
+
+/* Additional CSS pseudo-class #2: focus-within
+   Highlights the navigation area when a link has focus. */
+nav:focus-within {
+    box-shadow: 0 0 0 3px #4C6B48;
+}
+
 /* Style rules for main content */
 main {
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* Style rules for external links */
+main a {
+    color: #365332;
+    font-weight: bold;
+}
+
+main a:hover {
+    color: #303030;
+    text-decoration: none;
 }
 
 /* Style rules for motorcycle hero image */
@@ -124,6 +151,145 @@ main p {
     justify-content: center;
 }
 
+/* Style rules for About and Hobbies page headings */
+.page-heading {
+    text-align: center;
+    padding: 25px 0;
+    margin-bottom: 0;
+}
+
+/* Style rules for About page layout */
+.about-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+}
+
+/* Style rules for About page photographs */
+.about-image {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: #D5E2CF;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    object-fit: cover;
+}
+
+/* Style rules for photograph captions */
+.about-image figcaption {
+    background-color: #303030;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 0.9em;
+    font-style: italic;
+    padding: 10px;
+}
+
+/* Style rules for About page text */
+.about-text {
+    background-color: #E7D9C0;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Alternate green background color */
+.about-family {
+    background-color: #D5E2CF;
+}
+
+/* Style rules for section headings */
+.about-text h3 {
+    color: #303030;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+/* Style rules for section paragraphs */
+.about-text p {
+    font-size: 1.25em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Style rules for Hobbies introduction */
+.hobby-intro {
+    background-color: #E7D9C0;
+    padding: 35px;
+}
+
+/* Style rules for Hobbies gallery */
+.hobby-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 30px;
+}
+
+.hobby-gallery figure {
+    border: 2px solid #4C6B48;
+    background-color: #D5E2CF;
+    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.hobby-gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.hobby-gallery figcaption {
+    background-color: #303030;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px;
+    font-size: 1em;
+}
+
+/* Style rules for desktop and tablet table */
+.hobby-table {
+    padding: 30px;
+    background-color: #D5E2CF;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #4C6B48;
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #4C6B48;
+    color: #FFFFFF;
+}
+
+td {
+    background-color: #F8F5EE;
+}
+
+/* Hide mobile hobby list on larger screens */
+.hobby-list {
+    display: none;
+}
+
 /* Style rules for footer */
 footer {
     background-color: #4C6B48;
@@ -160,5 +326,203 @@ footer {
     .career,
     .family {
         padding: 25px;
+    }
+
+    .about-row {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: auto;
+        flex: none;
+    }
+
+    .about-text {
+        padding: 25px;
+    }
+
+    .about-text h3 {
+        font-size: 1.5em;
+    }
+
+    main p,
+    .about-text p {
+        font-size: 1.1em;
+    }
+
+    .hobby-intro {
+        padding: 25px;
+    }
+
+    .hobby-gallery {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .hobby-gallery img {
+        height: auto;
+    }
+
+    /* Hide table and display list on mobile */
+    .hobby-table {
+        display: none;
+    }
+
+    .hobby-list {
+        display: block;
+        background-color: #D5E2CF;
+        padding: 25px;
+    }
+
+    .hobby-list ul {
+        padding-left: 25px;
+    }
+
+    .hobby-list li {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+}
+
+/* Media query for tablet devices */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+
+    .home-grid,
+    .about-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .career,
+    .family,
+    .about-text {
+        padding: 25px;
+    }
+
+    /* Center photographs and captions together */
+    .about-image {
+        justify-content: center;
+    }
+
+    .about-image img {
+        height: auto;
+        flex: none;
+        object-fit: contain;
+    }
+
+    main p,
+    .about-text p {
+        font-size: 1.1em;
+    }
+
+    .hobby-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Media query for desktop devices */
+@media screen and (min-width: 901px) {
+
+    .home-grid,
+    .about-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hobby-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Media query for large desktop devices */
+@media screen and (min-width: 1400px) {
+
+    body {
+        background: linear-gradient(
+            to right,
+            #D5E2CF,
+            #F8F5EE,
+            #D5E2CF
+        );
+    }
+
+    main {
+        background-color: #F8F5EE;
+    }
+}
+
+/* Media query for print */
+@media print {
+
+    body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 12pt;
+    }
+
+    header,
+    footer {
+        background-color: #FFFFFF;
+        color: #000000;
+    }
+
+    nav {
+        display: none;
+    }
+
+    main {
+        max-width: 100%;
+    }
+
+    .home-grid,
+    .about-row,
+    .hobby-gallery {
+        display: block;
+    }
+
+    .career,
+    .family,
+    .about-text,
+    .hobby-intro,
+    .hobby-table {
+        background-color: #FFFFFF;
+        color: #000000;
+        padding: 15px;
+    }
+
+    img,
+    .hero img,
+    .about-image img,
+    .work-photo img,
+    .family-photo img,
+    .hobby-gallery img {
+        max-width: 100%;
+        max-height: 300px;
+        min-height: 0;
+        height: auto;
+        object-fit: contain;
+    }
+
+    figure {
+        break-inside: avoid;
+    }
+
+    .hobby-gallery figure {
+        box-shadow: none;
+        margin-bottom: 15px;
+    }
+
+    .about-image figcaption,
+    .hobby-gallery figcaption,
+    th,
+    td {
+        background-color: #FFFFFF;
+        color: #000000;
+    }
+
+    .hobby-table {
+        display: block;
+    }
+
+    .hobby-list {
+        display: none;
     }
 }
